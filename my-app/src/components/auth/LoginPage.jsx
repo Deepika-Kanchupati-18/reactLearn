@@ -1,63 +1,47 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import "./App.css"; // make sure path is correct
+import { useNavigate, Link } from "react-router-dom";
+import "../../App.css";
 
 function LoginPage() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
-
   const handleLogin = async (e) => {
     e.preventDefault();
-
     try {
       const res = await fetch("http://127.0.0.1:8000/api/login/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, password }),
       });
-
       const data = await res.json();
-
       if (data.success) {
-        navigate("/dashboard"); // Redirect to dashboard on success
+        localStorage.setItem("isLoggedIn", "true");
+        navigate("/dashboard");
       } else {
-        alert(data.message); // Show error message
+        alert(data.message);
       }
     } catch (err) {
       console.error("Login error:", err);
       alert("Something went wrong. Please try again.");
     }
   };
-
   return (
     <div className="login-page">
       <form onSubmit={handleLogin} className="login-box">
         <h2>Login</h2>
         <div className="input-group">
           <label>Username</label>
-          <input
-            type="text"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            placeholder="Enter username"
-            required
-          />
+          <input type="text" value={username} onChange={(e) => setUsername(e.target.value)} placeholder="Enter username" required />
         </div>
         <div className="input-group">
           <label>Password</label>
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="Enter password"
-            required
-          />
+          <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Enter password" required />
         </div>
         <button type="submit" className="login-btn">Login</button>
+        <p>Don't have an account? <Link to="/signup">Sign Up</Link></p>
       </form>
     </div>
   );
 }
-
 export default LoginPage;

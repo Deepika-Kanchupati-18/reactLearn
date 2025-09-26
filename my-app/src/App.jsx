@@ -1,31 +1,112 @@
-import { BrowserRouter as Router, Routes, Route, useNavigate } from "react-router-dom";
-import LoginPage from "./LoginPage";
-import Dashboard from "./Dashboard";
-
-// Wrapper for Dashboard that handles logout
-function DashboardWrapper() {
-  const navigate = useNavigate();
-
-  const handleLogout = () => {
-    // clear auth/session if needed
-    // localStorage.removeItem("token");
-    navigate("/"); // redirect to login
-  };
-
-  return <Dashboard onLogout={handleLogout} />;
-}
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import LoginPage from "./components/auth/LoginPage";
+import SignupPage from "./components/auth/SignupPage";
+import NavBar from "./components/common/NavBar";
+import SideBar from "./components/common/SideBar";
+import Footer from "./components/common/Footer";
+import Dashboard from "./components/admin/Dashboard";
+import ProductsList from "./components/products/ProductsList";
+import AddProduct from "./components/products/AddProduct";
+import UpdateProduct from "./components/products/UpdateProduct";
+import UsersList from "./components/users/UsersList";
+import AddUser from "./components/users/AddUser";
+import ProtectedRoute from "./ProtectedRoute";
+import "./App.css";
 
 function App() {
   return (
-    <Router>
+    <BrowserRouter>
       <Routes>
-        {/* Login page route */}
         <Route path="/" element={<LoginPage />} />
-
-        {/* Dashboard route (wrapped with logout logic) */}
-        <Route path="/dashboard" element={<DashboardWrapper />} />
+        <Route path="/signup" element={<SignupPage />} />
+        
+        {/* Protected routes with the main layout */}
+        <Route path="/dashboard" element={
+          <ProtectedRoute>
+            <div className="app-container-v2">
+              <NavBar />
+              <div className="main-layout-content">
+                <SideBar />
+                <main className="main-content">
+                  <Dashboard />
+                </main>
+              </div>
+              <Footer />
+            </div>
+          </ProtectedRoute>
+        } />
+        <Route path="/products" element={
+           <ProtectedRoute>
+            <div className="app-container-v2">
+              <NavBar />
+              <div className="main-layout-content">
+                <SideBar />
+                <main className="main-content">
+                  <ProductsList />
+                </main>
+              </div>
+              <Footer />
+            </div>
+          </ProtectedRoute>
+        } />
+         <Route path="/add-product" element={
+           <ProtectedRoute>
+            <div className="app-container-v2">
+              <NavBar />
+              <div className="main-layout-content">
+                <SideBar />
+                <main className="main-content">
+                  <AddProduct />
+                </main>
+              </div>
+              <Footer />
+            </div>
+          </ProtectedRoute>
+        } />
+        <Route path="/products/edit/:id" element={
+           <ProtectedRoute>
+            <div className="app-container-v2">
+              <NavBar />
+              <div className="main-layout-content">
+                <SideBar />
+                <main className="main-content">
+                  <UpdateProduct />
+                </main>
+              </div>
+              <Footer />
+            </div>
+          </ProtectedRoute>
+        } />
+        <Route path="/users" element={
+           <ProtectedRoute>
+            <div className="app-container-v2">
+              <NavBar />
+              <div className="main-layout-content">
+                <SideBar />
+                <main className="main-content">
+                  <UsersList />
+                </main>
+              </div>
+              <Footer />
+            </div>
+          </ProtectedRoute>
+        } />
+        <Route path="/add-user" element={
+           <ProtectedRoute>
+            <div className="app-container-v2">
+              <NavBar />
+              <div className="main-layout-content">
+                <SideBar />
+                <main className="main-content">
+                  <AddUser />
+                </main>
+              </div>
+              <Footer />
+            </div>
+          </ProtectedRoute>
+        } />
       </Routes>
-    </Router>
+    </BrowserRouter>
   );
 }
 

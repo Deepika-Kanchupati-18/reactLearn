@@ -1,76 +1,126 @@
-/* Global styles */
-html, body {
-  margin: 0;
-  padding: 0;
-  height: 100%;
-  width: 100%;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #f0f4f8;
+/* src/App.css */
+
+/* CSS Reset to prevent unexpected styles from conflicting with the layout */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-/* Login page container */
+:root {
+    --primary-color: grey; /* A vibrant blue for accents */
+    --secondary-color: #F8F9FA; /* A very light gray for background */
+    --text-color: #212529; /* A dark gray for text */
+    --highlight-color: black; /* Lighter blue for highlights */
+    --light-gray: #E9ECEF; /* A medium light gray */
+    --white: #fff;
+    --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Corrected Layout: Full-width Header, Sidebar/Content, and Footer */
+.app-container-v2 {
+  display: grid;
+  grid-template-rows: auto 1fr auto; /* Header, Main Content Area, Footer */
+  min-height: 100vh;
+}
+
+.main-layout-content {
+  display: grid;
+  grid-template-columns: 250px 1fr; /* Sidebar, Main Content */
+  flex: 1;
+}
+
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  background-color: var(--white);
+  border-radius: 8px;
+  margin: 2rem;
+  box-shadow: var(--box-shadow);
+}
+
+/* Login/Signup Page Styles */
 .login-page {
   display: flex;
-  justify-content: center; /* horizontal center */
-  align-items: center;     /* vertical center */
-  height: 100vh;           /* full viewport height */
-  width: 100%;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: var(--secondary-color);
 }
 
-/* Login box */
+/* In your CSS file (e.g., App.css) */
+
 .login-box {
-  background-color: #fff5f7; /* pastel pink */
-  padding: 30px;
-  border-radius: 12px;
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
-  width: 350px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+    width: 350px; 
+    padding: 20px; 
+    background-color: whitesmoke;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(59, 130, 246, 20.1);
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .login-box h2 {
-  margin-bottom: 20px;
-  color: #333;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: var(--text-color);
 }
 
 .input-group {
-  width: 100%;
-  margin-bottom: 15px;
-  display: flex;
-  flex-direction: column;
+  margin-bottom: 1rem;
 }
 
 .input-group label {
-  margin-bottom: 5px;
-  color: #555;
+  display: block;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  color: var(--text-color);
 }
 
 .input-group input {
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  outline: none;
-  background-color: transparent;
-  color: #333;
-}
-
-.input-group input:focus {
-  border-color: #a3cef1; /* pastel blue focus */
-}
-
-.login-btn {
-  padding: 10px;
   width: 100%;
-  background-color: #b5ead7; /* pastel green */
-  border: none;
-  border-radius: 8px;
-  color: #333;
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.3s;
+  padding: 0.75rem;
+  border: 1px solid var(--light-gray);
+  border-radius: 5px;
+  box-sizing: border-box;
+  background-color: var(--white);
+  color: var(--text-color);
 }
 
-.login-btn:hover {
-  background-color: #9fd6c2;
+.login-btn,
+.signup-btn {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: var(--primary-color);
+  color: var(--white);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.login-btn:hover,
+.signup-btn:hover {
+  background-color: var(--highlight-color);
+}
+
+.login-box p {
+  text-align: center;
+  margin-top: 1rem;
+  color: var(--text-color);
+}
+
+.login-box a {
+  color: var(--primary-color);
+  text-decoration: none;
 }
